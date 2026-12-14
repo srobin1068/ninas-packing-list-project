@@ -362,8 +362,17 @@ export function App() {
       handleSaveTrip(settings.tripTitle || 'Vacation Packing List', items);
     }
 
-    // 2. Prepare items for new trip (uncheck, preserve bag assignments & N/A flags)
-    const resetItems = items.map((item) => ({ ...item, packed: false }));
+    // 2. Prepare items for new trip:
+    //    - Restore any missing items from STARTER_ITEMS (the uploaded master list)
+    //    - Uncheck all items (packed: false) and clear N/A flags (isNA: false)
+    //    - Preserve bag assignments and any custom items
+    const existingIds = new Set(items.map((item) => item.id));
+    const missingStarterItems = STARTER_ITEMS.filter((s) => !existingIds.has(s.id));
+    const resetItems = [...items, ...missingStarterItems].map((item) => ({
+      ...item,
+      packed: false,
+      isNA: false,
+    }));
     setActiveTripId(null);
     setSettings((prev) => ({
       ...prev,

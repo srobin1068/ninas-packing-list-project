@@ -55,7 +55,7 @@ export const NewTripModal: React.FC<NewTripModalProps> = ({
         <div className="mt-3 p-3 bg-teal-50/70 rounded-2xl border border-teal-100 flex items-start gap-2.5 text-xs text-teal-900">
           <FolderArchive className="w-4 h-4 text-teal-600 shrink-0 mt-0.5" />
           <div>
-            <span className="font-bold">Fresh Checkmarks:</span> All items will stay in your list and be unchecked so you can pack for your new trip!
+            <span className="font-bold">Fresh Start:</span> All items (including any previously marked N/A) will be restored and unchecked so you can pack for your new trip!
           </div>
         </div>
 
