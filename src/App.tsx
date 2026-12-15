@@ -720,8 +720,8 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 flex flex-col font-sans pb-16 pb-safe">
-      {/* Frozen Pane Top Section (Header, Person Tabs & Bag Filters remain fixed like Excel Freeze Panes) */}
-      <div className="sticky top-0 z-30 shadow-xs">
+      {/* Top Section (Header, Person Tabs, Bag Filters & Quick Add Bar scroll naturally with the list) */}
+      <div className="shadow-xs">
         {/* Top Header */}
         <Header
           settings={settings}
